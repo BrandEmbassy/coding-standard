@@ -6,8 +6,8 @@ use BrandEmbassyCodingStandard\Rector\DoctrineEntitiesCannotBeFinalRector\Doctri
 use BrandEmbassyCodingStandard\Rector\NetteStringsContainsToNativeCallRector\NetteStringsContainsToNativeCallRector;
 use BrandEmbassyCodingStandard\Rector\NetteStringsEndsWithToNativeCallRector\NetteStringsEndsWithToNativeCallRector;
 use BrandEmbassyCodingStandard\Rector\NetteStringsStartsWithToNativeCallRector\NetteStringsStartsWithToNativeCallRector;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Configuration\RectorConfigBuilder;
 use Rector\DeadCode\Rector\Plus\RemoveDeadZeroAndOneOperationRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
@@ -50,6 +50,6 @@ return static function (RectorConfigBuilder $rectorConfigBuilder): array {
         TernaryToElvisRector::class,
         // We don't want this because sometimes number is intentionally broken down into x * y * z for better readability
         RemoveDeadZeroAndOneOperationRector::class,
-        FlipTypeControlToUseExclusiveTypeRector::class,
+        ExplicitNullableObjectInstanceRector::class,
     ];
 };
