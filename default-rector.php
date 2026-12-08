@@ -6,12 +6,10 @@ use BrandEmbassyCodingStandard\Rector\DoctrineEntitiesCannotBeFinalRector\Doctri
 use BrandEmbassyCodingStandard\Rector\NetteStringsContainsToNativeCallRector\NetteStringsContainsToNativeCallRector;
 use BrandEmbassyCodingStandard\Rector\NetteStringsEndsWithToNativeCallRector\NetteStringsEndsWithToNativeCallRector;
 use BrandEmbassyCodingStandard\Rector\NetteStringsStartsWithToNativeCallRector\NetteStringsStartsWithToNativeCallRector;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\Configuration\RectorConfigBuilder;
 use Rector\DeadCode\Rector\Plus\RemoveDeadZeroAndOneOperationRector;
-use Rector\EarlyReturn\Rector\If_\ChangeOrIfContinueToMultiContinueRector;
-use Rector\EarlyReturn\Rector\Return_\ReturnBinaryOrToEarlyReturnRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
@@ -35,7 +33,6 @@ return static function (RectorConfigBuilder $rectorConfigBuilder): array {
             SetList::CODING_STYLE,
             SetList::TYPE_DECLARATION,
             SetList::PRIVATIZATION,
-            SetList::EARLY_RETURN,
         ])
         ->withRules([
             NetteStringsStartsWithToNativeCallRector::class,
@@ -47,14 +44,12 @@ return static function (RectorConfigBuilder $rectorConfigBuilder): array {
         ->withImportNames();
 
     return [
-        ChangeOrIfContinueToMultiContinueRector::class,
-        ReturnBinaryOrToEarlyReturnRector::class,
         CatchExceptionNameMatchingTypeRector::class,
         // @see \PHPStan\Rules\DisallowedConstructs\DisallowedShortTernaryRule
         // Short ternary operator is not allowed. Use null coalesce operator if applicable or consider using long ternary.
         TernaryToElvisRector::class,
         // We don't want this because sometimes number is intentionally broken down into x * y * z for better readability
         RemoveDeadZeroAndOneOperationRector::class,
-        FlipTypeControlToUseExclusiveTypeRector::class,
+        ExplicitNullableObjectInstanceRector::class,
     ];
 };
